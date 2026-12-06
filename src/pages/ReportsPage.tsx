@@ -1,7 +1,7 @@
 import React from 'react';
 import { Download, FileBarChart2, FileText } from 'lucide-react';
 import { useNexusStore } from '@/store/useNexusStore';
-import { formatCurrency, formatDate, getStockStatus } from '@/utils/formatters';
+import { formatDate, formatPdfCurrency, getStockStatus } from '@/utils/formatters';
 import { exportReportToPdf, exportToCsv } from '@/utils/export';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 
@@ -45,9 +45,9 @@ export const ReportsPage: React.FC = () => {
             p.name,
             p.warehouse,
             p.stockQuantity,
-            formatCurrency(p.purchasePrice),
-            formatCurrency(p.sellingPrice),
-            formatCurrency(p.stockQuantity * p.sellingPrice),
+            formatPdfCurrency(p.purchasePrice),
+            formatPdfCurrency(p.sellingPrice),
+            formatPdfCurrency(p.stockQuantity * p.sellingPrice),
             getStockStatus(p),
           ]),
         });
@@ -85,9 +85,9 @@ export const ReportsPage: React.FC = () => {
             s.invoiceNumber,
             s.customerName,
             s.paymentMethod,
-            formatCurrency(s.subtotal),
-            formatCurrency(s.taxAmount),
-            formatCurrency(s.grandTotal),
+            formatPdfCurrency(s.subtotal),
+            formatPdfCurrency(s.taxAmount),
+            formatPdfCurrency(s.grandTotal),
             formatDate(s.createdAt),
           ]),
         });
@@ -125,7 +125,7 @@ export const ReportsPage: React.FC = () => {
             sp.status,
             sp.rating,
             `${sp.leadTimeDays} days`,
-            formatCurrency(sp.totalPurchaseValue),
+            formatPdfCurrency(sp.totalPurchaseValue),
           ]),
         });
         pushToast({ title: 'PDF Generated', message: 'Supplier procurement PDF downloaded.', variant: 'success' });

@@ -17,7 +17,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { useNexusStore } from '@/store/useNexusStore';
 import { PaymentMethod, Product, SaleLineItem, SaleTransaction } from '@/types/inventory';
-import { formatCurrency, formatDateTime } from '@/utils/formatters';
+import { formatCurrency, formatDateTime, formatPdfCurrency } from '@/utils/formatters';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { Modal } from '@/components/ui/Modal';
 
@@ -146,18 +146,18 @@ export const SalesPosPage: React.FC = () => {
         i.sku,
         i.productName,
         i.quantity,
-        formatCurrency(i.unitPrice),
-        formatCurrency(i.lineTotal),
+        formatPdfCurrency(i.unitPrice),
+        formatPdfCurrency(i.lineTotal),
       ]),
       headStyles: { fillColor: [16, 21, 16], textColor: [182, 255, 0] },
     });
 
     const y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 28;
-    doc.text(`Subtotal: ${formatCurrency(sale.subtotal)}`, 390, y);
-    doc.text(`Discount (${sale.discountPercent}%): -${formatCurrency(sale.discountAmount)}`, 390, y + 18);
-    doc.text(`Tax (${sale.taxRate}%): ${formatCurrency(sale.taxAmount)}`, 390, y + 36);
+    doc.text(`Subtotal: ${formatPdfCurrency(sale.subtotal)}`, 390, y);
+    doc.text(`Discount (${sale.discountPercent}%): -${formatPdfCurrency(sale.discountAmount)}`, 390, y + 18);
+    doc.text(`Tax (${sale.taxRate}%): ${formatPdfCurrency(sale.taxAmount)}`, 390, y + 36);
     doc.setFont('helvetica', 'bold');
-    doc.text(`Grand Total: ${formatCurrency(sale.grandTotal)}`, 390, y + 58);
+    doc.text(`Grand Total: ${formatPdfCurrency(sale.grandTotal)}`, 390, y + 58);
 
     doc.save(`${sale.invoiceNumber}.pdf`);
   };
@@ -343,7 +343,7 @@ export const SalesPosPage: React.FC = () => {
                     Tax Rate
                   </label>
                   <div className="rounded-xl border border-white/8 bg-[#050505]/60 px-3 py-2 font-mono text-xs text-[#C0C0C0]">
-                    {taxRate}% VAT/GST
+                    {taxRate}% GST (INR)
                   </div>
                 </div>
               </div>

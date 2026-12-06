@@ -669,11 +669,11 @@ export const ProductsPage: React.FC = () => {
             </div>
           </div>
           <div>
-            <label className="block font-mono text-[10px] uppercase text-[#C0C0C0] mb-1">Purchase Price ($)</label>
+            <label className="block font-mono text-[10px] uppercase text-[#C0C0C0] mb-1">Purchase Price (₹)</label>
             <input type="number" step="0.01" {...register('purchasePrice')} className="w-full rounded-xl border border-white/12 bg-[#050505] px-3.5 py-2 text-sm text-white" />
           </div>
           <div>
-            <label className="block font-mono text-[10px] uppercase text-[#C0C0C0] mb-1">Selling Price ($)</label>
+            <label className="block font-mono text-[10px] uppercase text-[#C0C0C0] mb-1">Selling Price (₹)</label>
             <input type="number" step="0.01" {...register('sellingPrice')} className="w-full rounded-xl border border-white/12 bg-[#050505] px-3.5 py-2 text-sm text-white" />
           </div>
           <div>

@@ -16,7 +16,7 @@ import { Download, FileText } from 'lucide-react';
 import { useNexusStore } from '@/store/useNexusStore';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { MagneticButton } from '@/components/ui/MagneticButton';
-import { formatCurrency } from '@/utils/formatters';
+import { formatCurrency, formatPdfCurrency } from '@/utils/formatters';
 import { exportReportToPdf, exportToCsv } from '@/utils/export';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -89,10 +89,10 @@ export const AnalyticsPage: React.FC = () => {
       subtitle: 'Revenue, Profit, Inventory Valuation & Top Margin SKUs',
       filename: `nexus-analytics-${range.toLowerCase()}.pdf`,
       kpis: [
-        { label: 'Gross Revenue', value: formatCurrency(kpis.grossRevenue) },
-        { label: 'Est. Gross Profit', value: formatCurrency(kpis.estimatedProfit) },
-        { label: 'Inventory Retail Value', value: formatCurrency(kpis.inventoryRetail) },
-        { label: 'Procurement Spend', value: formatCurrency(kpis.totalProcurement) },
+        { label: 'Gross Revenue', value: formatPdfCurrency(kpis.grossRevenue) },
+        { label: 'Est. Gross Profit', value: formatPdfCurrency(kpis.estimatedProfit) },
+        { label: 'Inventory Retail Value', value: formatPdfCurrency(kpis.inventoryRetail) },
+        { label: 'Procurement Spend', value: formatPdfCurrency(kpis.totalProcurement) },
       ],
       headers: ['SKU', 'Product', 'Category', 'Stock', 'Unit Cost', 'Unit Price', 'Stock Value'],
       rows: products.slice(0, 20).map((p) => [
@@ -100,9 +100,9 @@ export const AnalyticsPage: React.FC = () => {
         p.name,
         p.categoryName,
         p.stockQuantity,
-        formatCurrency(p.purchasePrice),
-        formatCurrency(p.sellingPrice),
-        formatCurrency(p.stockQuantity * p.sellingPrice),
+        formatPdfCurrency(p.purchasePrice),
+        formatPdfCurrency(p.sellingPrice),
+        formatPdfCurrency(p.stockQuantity * p.sellingPrice),
       ]),
     });
     pushToast({ title: 'PDF Generated', message: 'Executive analytics report downloaded.', variant: 'success' });
@@ -198,7 +198,7 @@ export const AnalyticsPage: React.FC = () => {
               <ComposedChart data={revenueVsPurchase}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                 <XAxis dataKey="month" stroke="#858B85" fontSize={11} />
-                <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
+                <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => formatCurrency(v, true)} />
                 <Tooltip
                   contentStyle={{ backgroundColor: '#0A0D0B', borderColor: 'rgba(182,255,0,0.35)', borderRadius: '12px' }}
                   formatter={(v: number) => formatCurrency(v)}
@@ -213,7 +213,7 @@ export const AnalyticsPage: React.FC = () => {
 
         <div className="xl:col-span-5 nexus-glass rounded-2xl p-6">
           <h2 className="font-heading text-lg font-bold text-[#F5F5F5] mb-1">
-            Supplier Spend Concentration ($k)
+            Supplier Spend Concentration (₹k)
           </h2>
           <p className="text-xs text-[#858B85] mb-5">Top active vendor allocations</p>
           <div className="h-72">
@@ -224,7 +224,7 @@ export const AnalyticsPage: React.FC = () => {
                 <YAxis type="category" dataKey="name" stroke="#C0C0C0" fontSize={11} width={76} />
                 <Tooltip
                   contentStyle={{ backgroundColor: '#0A0D0B', borderColor: 'rgba(0,168,107,0.4)', borderRadius: '12px' }}
-                  formatter={(v: number) => [`$${v}k`, 'Spend']}
+                  formatter={(v: number) => [`₹${v}k`, 'Spend']}
                 />
                 <Bar dataKey="spend" fill="#00A86B" radius={[0, 6, 6, 0]} />
               </BarChart>
@@ -256,7 +256,7 @@ export const AnalyticsPage: React.FC = () => {
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
               <XAxis dataKey="sku" stroke="#858B85" fontSize={11} />
-              <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
+              <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => formatCurrency(v, true)} />
               <Tooltip
                 contentStyle={{ backgroundColor: '#0A0D0B', borderColor: 'rgba(182,255,0,0.35)', borderRadius: '12px' }}
                 formatter={(v: number) => [formatCurrency(v), 'Margin Pool']}

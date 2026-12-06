@@ -383,7 +383,7 @@ export const OverviewDashboard: React.FC = () => {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                 <XAxis dataKey="month" stroke="#858B85" fontSize={11} />
-                <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
+                <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => formatCurrency(v, true)} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#0A0D0B',
@@ -421,7 +421,7 @@ export const OverviewDashboard: React.FC = () => {
               <BarChart data={inventoryByZone}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                 <XAxis dataKey="zone" stroke="#858B85" fontSize={11} />
-                <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
+                <YAxis stroke="#858B85" fontSize={11} tickFormatter={(v) => formatCurrency(v, true)} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#0A0D0B',
