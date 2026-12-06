@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Unrelated pre-existing workspace directories
+Inventory Management/
+Inventory-Management-System/
+Inventory-Management-System-GitHub/

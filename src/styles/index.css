@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nexus-bg: #050505;
+  --nexus-secondary: #0A0D0B;
+  --nexus-card: #101510;
+  --nexus-green: #B6FF00;
+  --nexus-emerald: #00A86B;
+  --nexus-silver: #C0C0C0;
+  --nexus-white: #F5F5F5;
+  --nexus-muted: #858B85;
+}
+
+@layer base {
+  html {
+    background-color: var(--nexus-bg);
+    color: var(--nexus-white);
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--nexus-bg);
+    color: var(--nexus-white);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 255, 0, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(182, 255, 0, 0.55);
+}
+
+/* Glass & Metallic Surfaces */
+.nexus-glass {
+  background: linear-gradient(145deg, rgba(16, 21, 16, 0.88) 0%, rgba(10, 13, 11, 0.94) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.nexus-glass-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.nexus-glass-hover:hover {
+  border-color: rgba(182, 255, 0, 0.32);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 28px rgba(182, 255, 0, 0.09), inset 0 1px 0 rgba(182, 255, 0, 0.16);
+}
+
+.nexus-metallic {
+  background: linear-gradient(135deg, #272c27 0%, #111611 45%, #1d241d 100%);
+  border: 1px solid rgba(192, 192, 192, 0.16);
+}
+
+.nexus-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(182, 255, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 255, 0, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.nexus-text-gradient {
+  background: linear-gradient(110deg, #F5F5F5 15%, #C0C0C0 50%, #B6FF00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom cursor suppression on desktop when enabled */
+@media (pointer: fine) {
+  body.nexus-custom-cursor,
+  body.nexus-custom-cursor a,
+  body.nexus-custom-cursor button,
+  body.nexus-custom-cursor [role='button'] {
+    cursor: none !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles for POS Invoice */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-invoice {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
